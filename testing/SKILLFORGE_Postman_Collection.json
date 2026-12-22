@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "SkillForge Smart Learning & Placement Prep API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8100/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Student Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"student@skillforge.demo\",\"password\":\"SkillForge@1234\"}" }
+      }
+    },
+    { "name": "2. Analytics Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/dashboard", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "3. List Mock Exams", "request": { "method": "GET", "url": "{{baseUrl}}/exams", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "4. Coding Practice Problems", "request": { "method": "GET", "url": "{{baseUrl}}/coding/problems", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "5. Interview Questions", "request": { "method": "GET", "url": "{{baseUrl}}/interview/questions", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "6. Resume & Portfolio", "request": { "method": "GET", "url": "{{baseUrl}}/resumes/me", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "7. Global Leaderboard", "request": { "method": "GET", "url": "{{baseUrl}}/leaderboard?period=GLOBAL", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } }
+  ]
+}

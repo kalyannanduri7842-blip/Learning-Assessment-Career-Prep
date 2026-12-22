@@ -1,0 +1,47 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: skillforge-mysql
+    environment:
+      MYSQL_DATABASE: skillforge_db
+      MYSQL_USER: skillforge_user
+      MYSQL_PASSWORD: skillforge_dev_password
+      MYSQL_ROOT_PASSWORD: skillforge_root_password
+    ports:
+      - "3310:3306"
+    volumes:
+      - skillforge_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ../backend
+    container_name: skillforge-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      SERVER_PORT: 8100
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/skillforge_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: skillforge_user
+      SPRING_DATASOURCE_PASSWORD: skillforge_dev_password
+      JWT_SECRET: ${JWT_SECRET:-SkillForgeEnterpriseSecretKey2026ForHS512SigningMustBeAtLeast64BytesLong!}
+    ports:
+      - "8100:8100"
+
+  frontend:
+    build:
+      context: ../frontend
+    container_name: skillforge-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5188:80"
+
+volumes:
+  skillforge_mysql_data:
